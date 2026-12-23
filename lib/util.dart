@@ -13,23 +13,19 @@ Iterable<GitDependencyReference> loadGitDependencies([
 ]) {
   final rawPubspec = File(location).readAsStringSync();
   final lines = rawPubspec.split('\n');
-  final pubspec = loadYamlNode(rawPubspec);
+  final pubspec = loadYaml(rawPubspec);
   if (pubspec is! YamlMap) return const [];
 
   final gitDependencies = {
-    ..._filterGitDependencies(
-      'dependencies',
-      pubspec.nodes['dependencies'],
-      lines,
-    ),
+    ..._filterGitDependencies('dependencies', pubspec['dependencies'], lines),
     ..._filterGitDependencies(
       'dev_dependencies',
-      pubspec.nodes['dev_dependencies'],
+      pubspec['dev_dependencies'],
       lines,
     ),
     ..._filterGitDependencies(
       'dependency_overrides',
-      pubspec.nodes['dependency_overrides'],
+      pubspec['dependency_overrides'],
       lines,
     ),
   }.values;
@@ -39,10 +35,10 @@ Iterable<GitDependencyReference> loadGitDependencies([
 
 Map<String, GitDependencyReference> _filterGitDependencies(
   String location,
-  YamlNode? dependencies,
+  YamlMap? dependencies,
   List<String> lines,
 ) {
-  if (dependencies is! YamlMap) {
+  if (dependencies == null) {
     return {};
   }
 
@@ -50,9 +46,9 @@ Map<String, GitDependencyReference> _filterGitDependencies(
   for (final entry in dependencies.nodes.entries) {
     final keyNode = entry.key as YamlNode;
     final key = keyNode.value;
-    final valueNode = entry.value;
-    if (key is! String || valueNode is! YamlMap) continue;
-    final git = valueNode['git'];
+    final value = entry.value;
+    if (key is! String || value is! YamlMap) continue;
+    final git = value['git'];
     if (git == null) continue;
 
     final ref = git is Map ? git['ref'] as String? : null;
