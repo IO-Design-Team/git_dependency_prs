@@ -1,3 +1,7 @@
+## 0.4.0
+
+- **BREAKING**: Parse PR links from `# pr:` comments instead of the `prs` key under `git`
+
 ## 0.3.4
 
 - Updates `pub_api_client` to `^4.0.0`

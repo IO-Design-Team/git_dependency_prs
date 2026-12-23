@@ -5,8 +5,7 @@ dependencies:
   # ignore: gdp_placement, gdp_specify_prs, gdp_specify_hash
   package_git:
     git:
-      prs:
-        - https://github.com/owner/repo/pulls/14
+      # pr: https://github.com/owner/repo/pulls/14
       url: https://github.com/owner/repo
       ref: 616575ce3896f82ad942d6d11f9d0fdc25c0a8c5
   package_git_no_map:
@@ -17,8 +16,7 @@ dev_dependencies:
   # ignore: gdp_placement, gdp_specify_prs, gdp_specify_hash
   package_git_dev:
     git:
-      prs:
-        - https://github.com/owner/repo/pulls/14
+      # pr: https://github.com/owner/repo/pulls/14
       url: https://github.com/owner/repo
       ref: 616575ce3896f82ad942d6d11f9d0fdc25c0a8c5
 
@@ -27,7 +25,6 @@ dependency_overrides:
   # ignore: gdp_placement, gdp_specify_prs, gdp_specify_hash
   package_git_override:
     git:
-      prs:
-        - https://github.com/owner/repo/pulls/14
+      # pr: https://github.com/owner/repo/pulls/14
       url: https://github.com/owner/repo
       ref: 616575ce3896f82ad942d6d11f9d0fdc25c0a8c5
